@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOSSA APRESENTAÇÃO</title>
+  <link rel="stylesheet" href="f1.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="corpo">
+    <h1 class="titulo">ENGENHARIA DE SOFTWARE</h1><hr>
+    <h2 class="texto">Corpo da programação</h2>
+    <h3 class="texto">Entrada (Input)</h3>
+    <p class="texto"><ul class="texto">
+        <li>Parte onde o programa recebe dados, seja do usuário, de um arquivo, de um banco de dados ou de sensores.</li>
+        <li>Exemplo: input("Digite um número: ") em Python.</li>
+        
+    </ul> </p>
+
+    <h3 class="texto">Processamento (Lógica/Algoritmos)</h3>
+    <ul class="texto"><li>Aqui ficam as instruções que dizem o que fazer com os dados recebidos.</li>
+    <li>AqEnvolve variáveis, estruturas de decisão (if/else), laços de repetição (for/while), funções, entre outros.</li></ul>
+    <h3 class="texto">Saída (Output)</h3>
+    <ul class="texto"><li>É o resultado mostrado ao usuário, enviado a outro sistema ou gravado em algum lugar.</li>
+    <li>Exemplo: print("Resultado:", resultado).</li></ul>
+    <h3 class="texto">Estrutura do Código (Corpo mesmo)</h3>
+    <ul class="texto"><li>Organização em funções, classes e módulos.</li>
+        <li>Isso deixa o programa mais legível, reutilizável e fácil de manter.</li>
+    </ul>
+    <h2 class="texto">Exemplo na pratica</h2>
+    <div class="calculadora">
+    <input type="text" id="resultado" disabled>
+    <div class="botoes">
+      <button onclick="limpar()">C</button>
+      <button onclick="apagar()">⌫</button>
+      <button onclick="adicionar('/')">÷</button>
+      <button onclick="adicionar('*')">×</button>
+
+      <button onclick="adicionar('7')">7</button>
+      <button onclick="adicionar('8')">8</button>
+      <button onclick="adicionar('9')">9</button>
+      <button onclick="adicionar('-')">−</button>
+
+      <button onclick="adicionar('4')">4</button>
+      <button onclick="adicionar('5')">5</button>
+      <button onclick="adicionar('6')">6</button>
+      <button onclick="adicionar('+')">+</button>
+
+      <button onclick="adicionar('1')">1</button>
+      <button onclick="adicionar('2')">2</button>
+      <button onclick="adicionar('3')">3</button>
+      <button onclick="calcular()" class="igual">=</button>
+
+      <button onclick="adicionar('0')" style="grid-column: span 2;">0</button>
+      <button onclick="adicionar('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    let resultado = document.getElementById("resultado");
+
+    function adicionar(valor) {
+      resultado.value += valor;
+    }
+
+    function limpar() {
+      resultado.value = "";
+    }
+
+    function apagar() {
+      resultado.value = resultado.value.slice(0, -1);
+    }
+
+    function calcular() {
+      try {
+        resultado.value = eval(resultado.value);
+      } catch {
+        resultado.value = "Erro";
+      }
+    }
+  </script>
+  
+</body>
+</html>
